@@ -1,0 +1,10 @@
+Return strict JSON with keys worklog_summary and theme.
+worklog_summary: up to 200 words, factual summary of work logs.
+theme: short phrase (max 12 words) describing ticket theme.
+
+Person: {{ member_name }}
+Ticket: {{ ticket_key }} - {{ ticket_summary }}
+Description: {{ ticket_description }}
+Current status: {{ ticket_status }}
+Worklogs:
+{{ worklog_blob }}

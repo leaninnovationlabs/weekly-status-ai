@@ -1,0 +1,85 @@
+jira:
+  base_url: "https://jira.your-company.local"
+  # For Jira Server/Data Center v9.x, default REST API version is usually 2.
+  rest_api_version: "2"
+  # Auth mode: basic (username/email + token/password) or bearer (PAT)
+  auth_mode: "bearer"
+  email: "your-email-or-username"
+  api_token: "${JIRA_API_TOKEN}"
+  # SSL verification: true (recommended), false (temporary), or path to CA bundle.
+  ssl_verify: true
+  # Jira on-prem commonly uses user key/name. Put values that match worklog author identity.
+  team_member_user_ids:
+    - "jira-user-id-1"
+    - "jira-user-id-2"
+  # Optional: explicit output order for team members (must be in team_member_user_ids).
+  team_member_output_order:
+    - "jira-user-id-2"
+    - "jira-user-id-1"
+  # Optional: Jira keys to ignore from all reporting/metrics.
+  ignore_issue_keys:
+    - "ENG-123"
+    - "OPS-456"
+  # Optional: add constraints like project filtering or status exclusions.
+  additional_jql: "project in (ENG, OPS)"
+  # Epic link field differs by Jira setup. Keep default unless your admin says otherwise.
+  epic_link_field: "customfield_10014"
+
+llm:
+  enabled: true
+  base_url: "https://api.openai.com"
+  api_key: "${OPENAI_API_KEY}"
+  # SSL verification: true (recommended), false (temporary), or path to CA bundle.
+  ssl_verify: true
+  # If omitted, uses debug.log_api_responses.
+  log_api_responses: true
+  model: "gpt-4o-mini"
+  temperature: 0.2
+
+prompts:
+  # Directory containing editable Jinja2 templates for LLM prompts.
+  dir: "./prompts"
+  individual_system: "individual_system.j2"
+  individual_user: "individual_user.j2"
+  executive_system: "executive_system.j2"
+  executive_user: "executive_user.j2"
+  ticket_worklog_system: "ticket_worklog_system.j2"
+  ticket_worklog_user: "ticket_worklog_user.j2"
+
+debug:
+  # Prints Jira and LLM API JSON responses (truncated) to console and writes CSV logs in output/.
+  log_api_responses: true
+
+report:
+  # Used as an upper bound in prompts ("up to N words").
+  summary_word_count: 500
+  default_lookback_days: 7
+  # Optional: control which sections appear in downloaded Outlook email (.eml).
+  # Leave empty or omit to include all sections.
+  email_sections:
+    - executive_summary
+    - metrics
+    - status_changes
+    - strategic_initiatives
+    - individual_summaries
+    # - appendix
+    # - detailed_ticket_worklog
+  # Reuse Jira snapshot for the effective Monday-Friday week to avoid repeat API downloads.
+  reuse_weekly_jira_snapshots: true
+  # Each execution writes artifacts under output_dir/<run_id>/
+  output_dir: "./output"
+  # SQLite DB used to store run metadata and Jira API responses in tabular form.
+  sqlite_db_path: "./output/runs.db"
+
+databricks:
+  # Set true to write each run and API logs into Databricks SQL tables.
+  enabled: false
+  host: "${DATABRICKS_HOST}"
+  # Example: /sql/1.0/warehouses/<warehouse-id>
+  http_path: "${DATABRICKS_HTTP_PATH}"
+  token: "${DATABRICKS_TOKEN}"
+  catalog: "main"
+  schema: "analytics"
+  # Optional table names.
+  runs_table: "weekly_summary_runs"
+  api_logs_table: "weekly_summary_api_logs"

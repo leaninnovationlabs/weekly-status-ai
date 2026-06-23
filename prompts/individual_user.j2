@@ -1,0 +1,11 @@
+Create a weekly contribution summary for {{ member_name }} in up to {{ word_count }} words.
+
+Highlight what has been completed and extract notable themes from the work done.  Ensure there is no critical language used.  Wording should be neutral to positive.
+
+Do not summarize based on Jira project name; ticket project is not the main signal.
+Read ticket descriptions, identify common patterns/themes, and use those for the summary.
+Do not write insert_date; use today's date based on US eastern timezone.
+Do not invent details.
+
+Ticket data:
+{{ ticket_data }}

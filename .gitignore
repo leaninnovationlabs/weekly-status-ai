@@ -1,0 +1,8 @@
+output/*
+.env
+__pycache__/
+*.pyc
+*.code-workspace
+tests/__pycache__
+weekly_summary/__pycache__
+config.yaml

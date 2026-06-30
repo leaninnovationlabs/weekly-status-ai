@@ -108,6 +108,14 @@ def load_config(path: str) -> Dict[str, Any]:
 
     llm["ssl_verify"] = _normalize_ssl_verify(llm.get("ssl_verify", jira.get("ssl_verify", True)))
     llm["log_api_responses"] = bool(llm.get("log_api_responses", debug["log_api_responses"]))
+    llm["request_timeout_seconds"] = float(llm.get("request_timeout_seconds", 60))
+    llm["retry_max_attempts"] = int(llm.get("retry_max_attempts", 4))
+    llm["retry_initial_delay_seconds"] = float(llm.get("retry_initial_delay_seconds", 1.0))
+    llm["retry_backoff_multiplier"] = float(llm.get("retry_backoff_multiplier", 2.0))
+    llm["retry_max_delay_seconds"] = float(llm.get("retry_max_delay_seconds", 30.0))
+    llm["retry_jitter_ratio"] = float(llm.get("retry_jitter_ratio", 0.1))
+    llm["throttle_requests_per_minute"] = float(llm.get("throttle_requests_per_minute", 0.0))
+    llm["throttle_min_interval_seconds"] = float(llm.get("throttle_min_interval_seconds", 0.0))
 
     prompts = cfg.get("prompts", {})
     prompt_dir = Path(prompts.get("dir", "./prompts"))

@@ -35,6 +35,18 @@ llm:
   log_api_responses: true
   model: "gpt-4o-mini"
   temperature: 0.2
+  # Per-request timeout and retry policy for 429/5xx/transient network errors.
+  request_timeout_seconds: 60
+  retry_max_attempts: 4
+  retry_initial_delay_seconds: 1.0
+  retry_backoff_multiplier: 2.0
+  retry_max_delay_seconds: 30.0
+  retry_jitter_ratio: 0.1
+  # Optional proactive throttling to reduce 429s. If set, effective delay is ~60 / RPM.
+  # Example: 20 RPM ~= 3 seconds between requests.
+  throttle_requests_per_minute: 0
+  # Optional explicit minimum delay between requests; overrides RPM if > 0.
+  throttle_min_interval_seconds: 0
 
 prompts:
   # Directory containing editable Jinja2 templates for LLM prompts.
